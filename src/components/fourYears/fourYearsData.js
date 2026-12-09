@@ -165,7 +165,7 @@ export const INITIAL_YEARS = [
           numeral: '02',
           subtitle: 'Stronger Together',
         },
-        date: '04 July 2025',
+        date: '29 June 2025',
         momentTitle: 'Understanding Without Words',
         description:
           'Walking side by side through peaceful courtyards, smiling at the camera, and feeling calm just knowing you were right beside me.',
@@ -183,7 +183,7 @@ export const INITIAL_YEARS = [
           numeral: '✦',
           subtitle: 'Golden Moments',
         },
-        date: '10 December 2024',
+        date: '10 December 2025',
         momentTitle: 'Laughing Through Every Season',
         description:
           'Balloons overhead, bright smiles, and the sweetest celebration moments that turned every milestone into a memory worth keeping forever.',
@@ -251,7 +251,7 @@ export const INITIAL_YEARS = [
           numeral: 'Year III',
           subtitle: 'Timeless Moments',
         },
-        date: '07 September 2024',
+        date: '18 September 2024',
         momentTitle: 'Moments Frozen in Time',
         description:
           'Every celebration, every inside joke, and every quiet glance across the room became a chapter I want to reread for the rest of my life.',
@@ -325,7 +325,7 @@ export const INITIAL_YEARS = [
           numeral: '▶',
           subtitle: 'Pure Laughter',
         },
-        date: 'June 2025',
+        date: '29 September 2025',
         momentTitle: 'Laughing Without Holding Back',
         description:
           'Screaming, laughing, and holding on tight on the ride together — my favorite sound in the universe will always be your unstoppable laughter.',

@@ -8,8 +8,8 @@ import InteractiveLoveRoses from './InteractiveLoveRoses.jsx'
 import FourPromisesSection from './FourPromisesSection.jsx'
 import './FourYears.css'
 
-const STORAGE_KEY_V2 = 'payal_four_years_memories_v18'
-const STORAGE_KEY_V1 = 'payal_four_years_memories_v17'
+const STORAGE_KEY_V2 = 'payal_four_years_memories_v20'
+const STORAGE_KEY_V1 = 'payal_four_years_memories_v19'
 
 const PETALS = Array.from({ length: 16 }, (_, i) => ({
   id: i,
