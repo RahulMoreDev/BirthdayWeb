@@ -1,13 +1,11 @@
-import React, { useRef } from 'react'
+import React from 'react'
 import { motion } from 'framer-motion'
-import { Heart, Camera } from 'lucide-react'
-import { createPlaceholderArt, compressImageFile } from './fourYearsData.js'
+import { Heart } from 'lucide-react'
+import { createPlaceholderArt } from './fourYearsData.js'
 
 const POLAROID_TILTS = ['-3.5deg', '3deg', '-2.5deg', '3.5deg']
 
-function StoryRow({ year, memory, index, onJumpToYear, onUpdateMemory }) {
-  const fileRef = useRef(null)
-
+function StoryRow({ year, memory, index, onJumpToYear }) {
   const activePhoto =
     memory.photo && memory.photo.startsWith('data:')
       ? memory.photo
@@ -28,16 +26,6 @@ function StoryRow({ year, memory, index, onJumpToYear, onUpdateMemory }) {
         subtitle: year.title,
       }
     )
-
-  const handleUpload = async (e) => {
-    const file = e.target.files?.[0]
-    if (!file) return
-    const compressed = await compressImageFile(file)
-    if (compressed) {
-      onUpdateMemory(year.id, memory.id, { photo: compressed })
-    }
-    e.target.value = ''
-  }
 
   return (
     <motion.div
@@ -62,31 +50,8 @@ function StoryRow({ year, memory, index, onJumpToYear, onUpdateMemory }) {
                 cursor: 'pointer',
                 objectPosition: activePosition,
               }}
-              onClick={() => fileRef.current?.click()}
+              onClick={() => onJumpToYear(year.id)}
             />
-            <input
-              ref={fileRef}
-              type="file"
-              accept="image/*"
-              onChange={handleUpload}
-              style={{ display: 'none' }}
-            />
-            <button
-              type="button"
-              onClick={() => fileRef.current?.click()}
-              className="fy-upload-chip"
-              style={{
-                position: 'absolute',
-                bottom: '8px',
-                right: '8px',
-                padding: memory.photo ? '0.28rem 0.65rem' : undefined,
-                fontSize: memory.photo ? '0.7rem' : undefined,
-                opacity: memory.photo ? 0.88 : 1,
-              }}
-            >
-              <Camera size={12} />
-              <span>{memory.photo ? 'Change' : 'Add Photo'}</span>
-            </button>
           </div>
           <div className="fy-polaroid-label">
             {year.yearLabel} • {year.title}
@@ -120,7 +85,7 @@ function StoryRow({ year, memory, index, onJumpToYear, onUpdateMemory }) {
   )
 }
 
-export default function OurLoveStoryPoster({ years, onJumpToYear, onUpdateMemory }) {
+export default function OurLoveStoryPoster({ years, onJumpToYear }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
@@ -149,7 +114,6 @@ export default function OurLoveStoryPoster({ years, onJumpToYear, onUpdateMemory
                 memory={leadMemory}
                 index={idx}
                 onJumpToYear={onJumpToYear}
-                onUpdateMemory={onUpdateMemory}
               />
             )
           })}

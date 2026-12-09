@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Camera, Calendar, Heart, Plus, Pencil, Check, Trash2, RotateCcw, Maximize2, Volume2, VolumeX, Play } from 'lucide-react'
+import { Camera, Calendar, Heart, Plus, Pencil, Check, Trash2, RotateCcw } from 'lucide-react'
 import { createPlaceholderArt, compressImageFile } from './fourYearsData.js'
 
 const COLLAGE_TILTS = ['-1.6deg', '1.4deg', '-1.2deg', '1.7deg']
@@ -155,83 +155,6 @@ function MemoryCard({
           onChange={handlePhotoChange}
           style={{ display: 'none' }}
         />
-        <div className="fy-photo-overlay-bar">
-          {hasVideo ? (
-            <button
-              type="button"
-              className="fy-upload-chip"
-              onClick={() => onOpenLightbox?.({ video: memory.video, memory })}
-            >
-              <Play size={13} />
-              <span>Watch Video</span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="fy-upload-chip"
-              onClick={() => fileRef.current?.click()}
-              disabled={uploading}
-            >
-              <Camera size={14} />
-              <span>
-                {uploading ? 'Saving...' : memory.photo ? 'Change Photo' : 'Upload Photo'}
-              </span>
-            </button>
-          )}
-
-          <div style={{ display: 'flex', gap: '0.4rem' }}>
-            {hasVideo && (
-              <>
-                <button
-                  type="button"
-                  className="fy-icon-btn"
-                  title={isMuted ? 'Unmute video' : 'Mute video'}
-                  onClick={() => setIsMuted((m) => !m)}
-                >
-                  {isMuted ? <VolumeX size={13} /> : <Volume2 size={13} />}
-                </button>
-                <button
-                  type="button"
-                  className="fy-icon-btn"
-                  title="Watch full video"
-                  onClick={() => onOpenLightbox?.({ video: memory.video, memory })}
-                >
-                  <Maximize2 size={13} />
-                </button>
-              </>
-            )}
-            {memory.photo && (
-              <>
-                <button
-                  type="button"
-                  className="fy-icon-btn"
-                  title="View full photo"
-                  onClick={() => onOpenLightbox?.({ src: memory.photo, memory })}
-                >
-                  <Maximize2 size={13} />
-                </button>
-                <button
-                  type="button"
-                  className="fy-icon-btn"
-                  title="Restore placeholder art"
-                  onClick={() => onUpdateMemory(memory.id, { photo: null })}
-                >
-                  <RotateCcw size={13} />
-                </button>
-              </>
-            )}
-            {canDelete && (
-              <button
-                type="button"
-                className="fy-icon-btn"
-                title="Remove photo slot"
-                onClick={() => onDeleteMemory(memory.id)}
-              >
-                <Trash2 size={13} />
-              </button>
-            )}
-          </div>
-        </div>
       </div>
 
       <div className="fy-memory-body">
@@ -294,6 +217,42 @@ function MemoryCard({
               placeholder="Romantic caption..."
               style={{ fontStyle: 'italic' }}
             />
+            {!hasVideo && (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.15rem' }}>
+                <button
+                  type="button"
+                  className="fy-btn-outline"
+                  style={{ minHeight: '30px', padding: '0.25rem 0.65rem', fontSize: '0.72rem' }}
+                  onClick={() => fileRef.current?.click()}
+                  disabled={uploading}
+                >
+                  <Camera size={12} />
+                  <span>{uploading ? 'Saving...' : memory.photo ? 'Change Photo' : 'Upload Photo'}</span>
+                </button>
+                {memory.photo && (
+                  <button
+                    type="button"
+                    className="fy-btn-outline"
+                    style={{ minHeight: '30px', padding: '0.25rem 0.55rem', fontSize: '0.72rem' }}
+                    title="Restore placeholder art"
+                    onClick={() => onUpdateMemory(memory.id, { photo: null })}
+                  >
+                    <RotateCcw size={12} />
+                  </button>
+                )}
+                {canDelete && (
+                  <button
+                    type="button"
+                    className="fy-btn-outline"
+                    style={{ minHeight: '30px', padding: '0.25rem 0.55rem', fontSize: '0.72rem' }}
+                    title="Remove photo slot"
+                    onClick={() => onDeleteMemory(memory.id)}
+                  >
+                    <Trash2 size={12} />
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         ) : (
           <>
@@ -415,7 +374,7 @@ export default function YearMemoryDetail({
 
       <div className="fy-collage-banner">
         <span className="fy-collage-title">Memories of Love — {year.yearLabel}</span>
-        <span className="fy-collage-hint">Tap any Polaroid to upload a photo or edit its story</span>
+        <span className="fy-collage-hint">Tap any photo to view full size, or Edit to customize</span>
       </div>
 
       <div className="fy-memories-grid">
