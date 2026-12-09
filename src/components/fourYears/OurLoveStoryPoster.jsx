@@ -14,6 +14,7 @@ function StoryRow({ year, memory, index, onJumpToYear }) {
     memory.photo && memory.photo.startsWith('data:')
       ? 'center 25%'
       : year.posterObjectPosition || memory.objectPosition || 'center 25%'
+  const displayDate = year.posterDate || memory.date
 
   const photoSrc =
     activePhoto ||
@@ -56,7 +57,7 @@ function StoryRow({ year, memory, index, onJumpToYear }) {
           <div className="fy-polaroid-label">
             {year.yearLabel} • {year.title}
           </div>
-          <div className="fy-polaroid-date-stamp">{memory.date}</div>
+          <div className="fy-polaroid-date-stamp">{displayDate}</div>
         </div>
       </div>
 
@@ -69,7 +70,7 @@ function StoryRow({ year, memory, index, onJumpToYear }) {
 
       {/* Right: Bold Date & Romantic Story */}
       <div className="fy-story-right">
-        <div className="fy-story-date">{memory.date}</div>
+        <div className="fy-story-date">{displayDate}</div>
         <h3 className="fy-story-milestone-title">{memory.momentTitle}</h3>
         <p className="fy-story-desc">{memory.description}</p>
         <p className="fy-story-caption">{memory.caption}</p>

@@ -46,6 +46,7 @@ export const INITIAL_YEARS = [
     badge: '2022 – 2023',
     accentColor: '#f4a7b9',
     posterPhoto: '/memories/year-1.jpg',
+    posterDate: '10 December 2024',
     posterObjectPosition: 'center 22%',
     memories: [
       {
@@ -146,7 +147,7 @@ export const INITIAL_YEARS = [
           numeral: 'Year II',
           subtitle: 'Hand in Hand',
         },
-        date: '18 December 2025',
+        date: '10 December 2025',
         momentTitle: 'Our Little Adventures',
         description:
           'Through late-night talks, spontaneous plans, and quiet coffee dates, we learned what it truly meant to be each other’s safe space.',
@@ -218,7 +219,7 @@ export const INITIAL_YEARS = [
           numeral: '★',
           subtitle: 'Sweetest Celebration',
         },
-        date: '18 December 2025',
+        date: '10 December 2025',
         momentTitle: '3 Years 2 Gether & Counting',
         description:
           'Looking at each other across the birthday cake with the warmest smiles — celebrating every chapter we lived and every year still waiting ahead.',
