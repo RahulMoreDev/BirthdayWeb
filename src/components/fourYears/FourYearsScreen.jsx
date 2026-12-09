@@ -196,11 +196,11 @@ export default function FourYearsScreen({ config, updateUserState, advance }) {
       </div>
 
       <div className="fy-container">
-        {/* 1. Introduction Hero */}
+        {/* 1. Compact Introduction Hero */}
         <motion.header
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, ease: 'easeOut' }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
           className="fy-hero"
         >
           <h1 className="fy-hero-title">
@@ -208,36 +208,20 @@ export default function FourYearsScreen({ config, updateUserState, advance }) {
           </h1>
 
           <p className="fy-hero-quote">
-            “Every moment with you became a memory I never want to forget.”
-          </p>
-
-          <p className="fy-hero-sub">
-            A continuous timeline of our love journey — dedicated to you, {recipientName}.
+            “Every moment with you became a memory I never want to forget.” — For {recipientName} ♥
           </p>
 
           <div className="fy-milestone-strip">
-            <span className="fy-milestone-chip">4 Years Side by Side</span>
-            <span className="fy-milestone-chip">48 Months of Laughter</span>
+            <span className="fy-milestone-chip">4 Years Together</span>
+            <span className="fy-milestone-chip">48 Months</span>
             <span className="fy-milestone-chip">1 Forever Heart</span>
           </div>
         </motion.header>
 
-        <div className="fy-divider" aria-hidden="true">
-          <span className="fy-divider-line" />
-          <span className="fy-divider-emblem">❦ ✦ ❦</span>
-          <span className="fy-divider-line" />
-        </div>
-
         {/* 2. Four Year Cards + 3. Direct Continuous 4-Year Photo Timeline Flow */}
         <section>
-          <div className="fy-section-header">
-            <span className="fy-section-eyebrow">Our 4-Year Love Timeline</span>
-            <h2 className="fy-section-heading">
-              Year by Year, <em>Memory by Memory</em>
-            </h2>
-            <p className="fy-section-desc">
-              Scroll directly through all four years below — or tap any year card to jump straight to it and upload multiple photos for each chapter.
-            </p>
+          <div className="fy-section-header fy-section-header-compact">
+            <span className="fy-section-eyebrow">Our 4-Year Love Timeline • Tap a year or scroll</span>
           </div>
 
           <div className="fy-years-grid">

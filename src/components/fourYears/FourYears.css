@@ -97,7 +97,7 @@
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: 0.85rem;
 }
 
 /* Section Divider */
@@ -126,11 +126,11 @@
 /* Intro Hero */
 .fy-hero {
   text-align: center;
-  padding: 0;
+  padding: 0.25rem 0 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.28rem;
 }
 
 .fy-chapter-pill {
@@ -151,7 +151,7 @@
 
 .fy-hero-title {
   font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 4.6vw, 3.1rem);
+  font-size: clamp(1.55rem, 4.2vw, 2.55rem);
   font-weight: 700;
   line-height: 1.12;
   color: var(--fy-cream);
@@ -170,10 +170,10 @@
 .fy-hero-quote {
   font-family: var(--font-elegant);
   font-style: italic;
-  font-size: clamp(1.05rem, 2.2vw, 1.32rem);
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
   color: var(--fy-pink-soft);
   max-width: 680px;
-  line-height: 1.35;
+  line-height: 1.3;
 }
 
 .fy-hero-sub {
@@ -187,18 +187,18 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem;
-  margin-top: 0.15rem;
+  gap: 0.4rem;
+  margin-top: 0.1rem;
 }
 
 .fy-milestone-chip {
-  padding: 0.28rem 0.8rem;
+  padding: 0.2rem 0.65rem;
   border-radius: 999px;
   background: rgba(253, 248, 242, 0.06);
   border: 1px solid rgba(244, 167, 185, 0.25);
   color: var(--fy-cream-warm);
   font-family: var(--font-elegant);
-  font-size: 0.88rem;
+  font-size: 0.8rem;
   font-style: italic;
 }
 
@@ -210,6 +210,10 @@
   align-items: center;
   gap: 0.22rem;
   margin-bottom: 0.85rem;
+}
+
+.fy-section-header-compact {
+  margin-bottom: 0.55rem;
 }
 
 .fy-section-eyebrow {
@@ -785,17 +789,15 @@
 
 .fy-memories-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.65rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
   padding: 0.35rem 0;
 }
 
-@media (min-width: 769px) {
-  .fy-memories-grid > .fy-memory-polaroid-card:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    max-width: calc(50% - 0.825rem);
-    width: 100%;
-    justify-self: center;
+@media (max-width: 1080px) {
+  .fy-memories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
   }
 }
 
@@ -1432,11 +1434,65 @@
 
 @media (max-width: 768px) {
   .fy-root {
-    padding: 4.5rem 0.75rem 3.5rem;
+    padding: 3.75rem 0.6rem 2.75rem;
   }
 
   .fy-container {
-    gap: 3.2rem;
+    gap: 1.15rem;
+  }
+
+  .fy-hero {
+    gap: 0.22rem;
+  }
+
+  .fy-hero-title {
+    font-size: clamp(1.42rem, 6vw, 1.85rem);
+  }
+
+  .fy-hero-quote {
+    font-size: 0.92rem;
+  }
+
+  .fy-section-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+  }
+
+  .fy-years-grid {
+    gap: 0.5rem;
+  }
+
+  .fy-year-card {
+    padding: 0.58rem 0.65rem;
+    border-radius: 12px;
+  }
+
+  .fy-year-numeral {
+    font-size: 1.55rem;
+    top: 0.45rem;
+    right: 0.65rem;
+  }
+
+  .fy-year-badge {
+    font-size: 0.62rem;
+  }
+
+  .fy-year-title {
+    font-size: 0.86rem;
+    padding-right: 1.2rem;
+  }
+
+  .fy-year-tagline {
+    font-size: 0.76rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .fy-year-footer {
+    font-size: 0.66rem;
+    padding-top: 0.22rem;
   }
 
   /* Story Poster Mobile Layout */
@@ -1505,8 +1561,14 @@
   }
 
   .fy-detail-panel {
-    padding: 1.25rem 0.95rem;
-    border-radius: 20px;
+    padding: 0.95rem 0.65rem;
+    border-radius: 18px;
+  }
+
+  .fy-detail-top {
+    padding-bottom: 0.85rem;
+    margin-bottom: 0.95rem;
+    gap: 0.75rem;
   }
 
   .fy-detail-actions {
@@ -1516,16 +1578,89 @@
   .fy-detail-actions .fy-btn-gold,
   .fy-detail-actions .fy-btn-outline {
     flex: 1 1 auto;
+    font-size: 0.78rem;
+    padding: 0.48rem 0.85rem;
   }
 
-  .fy-memories-grid,
-  .fy-promises-grid {
-    grid-template-columns: 1fr;
-    gap: 1.2rem;
+  .fy-collage-banner {
+    margin-bottom: 0.75rem;
+  }
+
+  .fy-collage-title {
+    font-size: 1.32rem;
+  }
+
+  .fy-collage-hint {
+    font-size: 0.84rem;
+  }
+
+  /* Keep 4-image grid side by side (2 per row) on mobile like Our Memories */
+  .fy-memories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
   }
 
   .fy-memory-polaroid-card {
-    transform: none !important;
+    padding: 7px 7px 10px;
+    border-radius: 6px;
+  }
+
+  .fy-photo-overlay-bar {
+    padding: 0.35rem 0.4rem;
+    gap: 0.25rem;
+  }
+
+  .fy-upload-chip {
+    min-height: 26px;
+    padding: 0.22rem 0.48rem;
+    font-size: 0.65rem;
+    gap: 0.25rem;
+  }
+
+  .fy-icon-btn {
+    width: 26px;
+    height: 26px;
+  }
+
+  .fy-memory-body {
+    padding: 0.55rem 0.18rem 0.1rem;
+    gap: 0.3rem;
+  }
+
+  .fy-date-row {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .fy-date-pill {
+    font-size: 0.63rem;
+    padding: 0.16rem 0.42rem;
+  }
+
+  .fy-edit-toggle {
+    font-size: 0.66rem;
+    padding: 0.18rem 0.32rem;
+  }
+
+  .fy-memory-title {
+    font-size: 1.08rem;
+    line-height: 1.15;
+  }
+
+  .fy-memory-desc {
+    font-size: 0.76rem;
+    line-height: 1.4;
+  }
+
+  .fy-memory-caption {
+    font-size: 0.85rem;
+    padding-top: 0.38rem;
+    line-height: 1.3;
+  }
+
+  .fy-promises-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
   }
 
   .fy-rose-reveal-card {
@@ -1546,7 +1681,7 @@
 
 @media (max-width: 520px) {
   .fy-years-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .fy-chapter-pill {
