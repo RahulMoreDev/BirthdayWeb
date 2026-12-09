@@ -183,7 +183,7 @@ export const INITIAL_YEARS = [
           numeral: '✦',
           subtitle: 'Golden Moments',
         },
-        date: '16 November 2025',
+        date: '10 December 2024',
         momentTitle: 'Laughing Through Every Season',
         description:
           'Balloons overhead, bright smiles, and the sweetest celebration moments that turned every milestone into a memory worth keeping forever.',
