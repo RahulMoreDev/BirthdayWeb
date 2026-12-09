@@ -1,0 +1,1563 @@
+/* Scoped Luxury Romantic Styling for Chapter 5: 4 Years Together */
+
+.fy-root {
+  --fy-burgundy-deep: #160409;
+  --fy-burgundy: #3b0b18;
+  --fy-burgundy-rich: #5e1326;
+  --fy-burgundy-soft: #7f1d36;
+  --fy-pink-soft: #f9d5dc;
+  --fy-pink-blush: #f4a7b9;
+  --fy-cream: #fdf8f2;
+  --fy-cream-warm: #f7ece1;
+  --fy-paper: #fbf6f0;
+  --fy-gold: #d4af37;
+  --fy-gold-champagne: #e8cfa0;
+
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(127, 29, 54, 0.42) 0%, transparent 45%),
+    radial-gradient(circle at 82% 24%, rgba(212, 175, 55, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 50% 75%, rgba(94, 19, 38, 0.36) 0%, transparent 55%),
+    linear-gradient(180deg, #1b050b 0%, #2a0812 35%, #190409 70%, #0e0205 100%);
+  color: var(--fy-cream);
+  overflow-x: hidden;
+  padding: 3.1rem 0.65rem 3rem;
+  font-family: var(--font-body);
+}
+
+.fy-ambient-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.fy-petal {
+  position: absolute;
+  top: -40px;
+  border-radius: 75% 25% 65% 35% / 55% 65% 35% 45%;
+  background: radial-gradient(circle at 35% 30%, #f4a7b9 0%, #c03957 55%, #6b1128 100%);
+  opacity: 0.42;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  animation: fyPetalDrift linear infinite;
+}
+
+.fy-floating-heart {
+  position: absolute;
+  bottom: -40px;
+  color: var(--fy-pink-blush);
+  opacity: 0;
+  filter: drop-shadow(0 0 8px rgba(244, 167, 185, 0.4));
+  animation: fyHeartRise ease-in-out infinite;
+}
+
+@keyframes fyPetalDrift {
+  0% {
+    transform: translateY(-5vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.42;
+  }
+  50% {
+    transform: translateY(52vh) translateX(28px) rotate(175deg);
+    opacity: 0.32;
+  }
+  100% {
+    transform: translateY(108vh) translateX(-22px) rotate(350deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fyHeartRise {
+  0% {
+    transform: translateY(0) scale(0.75);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.42;
+  }
+  80% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateY(-108vh) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.fy-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+/* Section Divider */
+.fy-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 420px;
+}
+
+.fy-divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232, 207, 160, 0.55), transparent);
+}
+
+.fy-divider-emblem {
+  color: var(--fy-gold-champagne);
+  font-size: 0.95rem;
+  letter-spacing: 0.3em;
+}
+
+/* Intro Hero */
+.fy-hero {
+  text-align: center;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.fy-chapter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.32rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 207, 160, 0.45);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(244, 167, 185, 0.1));
+  color: var(--fy-gold-champagne);
+  font-family: var(--font-elegant);
+  font-size: 0.84rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.fy-hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 4.6vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--fy-cream);
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.55);
+  max-width: 780px;
+}
+
+.fy-hero-title-italic {
+  font-style: italic;
+  background: linear-gradient(120deg, var(--fy-pink-soft) 0%, var(--fy-gold-champagne) 50%, var(--fy-pink-blush) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.fy-hero-quote {
+  font-family: var(--font-elegant);
+  font-style: italic;
+  font-size: clamp(1.05rem, 2.2vw, 1.32rem);
+  color: var(--fy-pink-soft);
+  max-width: 680px;
+  line-height: 1.35;
+}
+
+.fy-hero-sub {
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  color: rgba(253, 248, 242, 0.72);
+  letter-spacing: 0.04em;
+}
+
+.fy-milestone-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.15rem;
+}
+
+.fy-milestone-chip {
+  padding: 0.28rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(253, 248, 242, 0.06);
+  border: 1px solid rgba(244, 167, 185, 0.25);
+  color: var(--fy-cream-warm);
+  font-family: var(--font-elegant);
+  font-size: 0.88rem;
+  font-style: italic;
+}
+
+/* Section Headers */
+.fy-section-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.22rem;
+  margin-bottom: 0.85rem;
+}
+
+.fy-section-eyebrow {
+  font-family: var(--font-elegant);
+  font-size: 0.82rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fy-gold-champagne);
+}
+
+.fy-section-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 3vw, 2.15rem);
+  font-weight: 700;
+  color: var(--fy-cream);
+  line-height: 1.18;
+}
+
+.fy-section-heading em {
+  font-style: italic;
+  color: var(--fy-pink-soft);
+  font-weight: 400;
+}
+
+.fy-section-desc {
+  font-family: var(--font-elegant);
+  font-style: italic;
+  font-size: 1rem;
+  color: rgba(249, 213, 220, 0.82);
+  max-width: 820px;
+  line-height: 1.35;
+}
+
+/* Four Year Quick-Jump Milestone Cards */
+.fy-years-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.fy-year-card {
+  position: relative;
+  text-align: left;
+  padding: 0.72rem 0.88rem;
+  border-radius: 14px;
+  background: linear-gradient(155deg, rgba(66, 13, 28, 0.78) 0%, rgba(30, 6, 13, 0.92) 100%);
+  border: 1px solid rgba(232, 207, 160, 0.25);
+  color: var(--fy-cream);
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.fy-year-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(232, 207, 160, 0.65);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(212, 175, 55, 0.18);
+}
+
+.fy-year-card.is-active {
+  background: linear-gradient(155deg, rgba(107, 21, 43, 0.92) 0%, rgba(45, 9, 20, 0.96) 100%);
+  border: 1.5px solid var(--fy-gold-champagne);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6), 0 0 28px rgba(212, 175, 55, 0.25);
+}
+
+.fy-year-numeral {
+  font-family: var(--font-serif);
+  font-size: 2.15rem;
+  font-style: italic;
+  font-weight: 700;
+  color: rgba(232, 207, 160, 0.28);
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  line-height: 1;
+}
+
+.fy-year-badge {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--fy-gold-champagne);
+}
+
+.fy-year-title {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--fy-cream);
+  padding-right: 1.5rem;
+}
+
+.fy-year-tagline {
+  font-family: var(--font-elegant);
+  font-style: italic;
+  font-size: 0.84rem;
+  line-height: 1.26;
+  color: rgba(249, 213, 220, 0.82);
+  flex: 1;
+}
+
+.fy-year-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.3rem;
+  border-top: 1px solid rgba(232, 207, 160, 0.16);
+  font-size: 0.72rem;
+  color: var(--fy-gold-champagne);
+}
+
+/* =========================================================
+   "OUR LOVE story" Framed Keepsake Timeline (Image 1 Style)
+   ========================================================= */
+.fy-story-frame-outer {
+  margin-top: 1.25rem;
+  padding: 14px;
+  border-radius: 26px;
+  background: linear-gradient(145deg, #f3e4d3 0%, #e5ccb0 50%, #f7ece0 100%);
+  box-shadow: 0 28px 75px rgba(0, 0, 0, 0.7), 0 0 40px rgba(212, 175, 55, 0.22);
+}
+
+.fy-story-poster {
+  position: relative;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(249, 213, 220, 0.35), transparent 38%),
+    radial-gradient(circle at 88% 85%, rgba(232, 207, 160, 0.28), transparent 40%),
+    var(--fy-paper);
+  color: #2f0d15;
+  padding: 3rem 2.4rem 2.6rem;
+  border: 1px solid rgba(139, 30, 54, 0.14);
+}
+
+.fy-story-poster-header {
+  text-align: center;
+  margin-bottom: 2.6rem;
+}
+
+.fy-story-title-main {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #260910;
+  line-height: 1;
+}
+
+.fy-story-title-script {
+  display: block;
+  font-family: var(--font-script);
+  font-size: clamp(2.1rem, 4.5vw, 3rem);
+  color: #7a1c30;
+  margin-top: -0.35rem;
+  font-weight: 700;
+}
+
+.fy-story-spine-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2.6rem;
+}
+
+.fy-story-spine-line {
+  position: absolute;
+  left: 50%;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  width: 1.5px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(122, 28, 48, 0.25), #4a0e1b 15%, #4a0e1b 85%, rgba(122, 28, 48, 0.2));
+}
+
+.fy-story-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 56px 1fr;
+  align-items: center;
+  gap: 1.25rem;
+  scroll-margin-top: 4.5rem;
+}
+
+.fy-story-left {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.fy-story-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.fy-story-heart-pin {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fbf6f0;
+  border: 1.5px solid #7a1c30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7a1c30;
+  box-shadow: 0 4px 12px rgba(74, 14, 27, 0.16);
+}
+
+.fy-story-right {
+  text-align: left;
+  padding-right: 0.5rem;
+}
+
+.fy-story-date {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7a1c30;
+  margin-bottom: 0.35rem;
+}
+
+.fy-story-milestone-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.3vw, 1.55rem);
+  font-weight: 700;
+  color: #24080e;
+  margin-bottom: 0.45rem;
+}
+
+.fy-story-desc {
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #4f2630;
+  margin-bottom: 0.6rem;
+}
+
+.fy-story-caption {
+  font-family: var(--font-elegant);
+  font-style: italic;
+  font-size: 1.12rem;
+  color: #8b1e36;
+}
+
+.fy-story-tbc {
+  text-align: center;
+  margin-top: 2.2rem;
+  font-family: var(--font-script);
+  font-size: 1.7rem;
+  color: #7a1c30;
+}
+
+/* Polaroid Card Styling (Shared by Timeline & Memories of Love Collage) */
+.fy-polaroid {
+  position: relative;
+  background: #fffdfb;
+  padding: 11px 11px 28px;
+  border-radius: 4px;
+  border: 1px solid rgba(74, 14, 27, 0.12);
+  box-shadow: 0 14px 32px rgba(35, 7, 14, 0.2), 0 2px 6px rgba(35, 7, 14, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+  max-width: 265px;
+}
+
+.fy-polaroid:hover {
+  transform: rotate(0deg) scale(1.03) !important;
+  box-shadow: 0 18px 38px rgba(35, 7, 14, 0.25);
+  z-index: 4;
+}
+
+@keyframes fyKenBurnsPhoto {
+  0% {
+    transform: scale(1) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.065) translate3d(-1.1%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0.8%, -0.4%, 0);
+  }
+}
+
+@keyframes fyKenBurnsPhotoAlt {
+  0% {
+    transform: scale(1.01) translate3d(0.6%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(1.1%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(-0.6%, 0.4%, 0);
+  }
+}
+
+@keyframes fyPhotoShimmer {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.42;
+  }
+  60% {
+    opacity: 0.18;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fyLightboxZoomIn {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.fy-polaroid-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #20050b;
+  border-radius: 2px;
+}
+
+.fy-polaroid-img-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 245, 225, 0.24) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fy-polaroid:hover .fy-polaroid-img-wrap::after {
+  animation: fyPhotoShimmer 1.15s ease-out;
+}
+
+.fy-polaroid-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  image-rendering: high-quality;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  will-change: transform;
+  animation: fyKenBurnsPhoto 11s ease-in-out infinite alternate;
+}
+
+.fy-polaroid:hover .fy-polaroid-img {
+  animation-play-state: paused;
+  transform: scale(1.06);
+  transition: transform 0.55s ease;
+}
+
+.fy-polaroid-label {
+  margin-top: 0.65rem;
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: 1.22rem;
+  color: #3a1019;
+  line-height: 1.2;
+}
+
+.fy-polaroid-date-stamp {
+  text-align: center;
+  font-family: 'Courier New', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: #7d4a4a;
+  margin-top: 0.2rem;
+}
+
+/* =========================================================
+   Per-Year "Memories of Love" Polaroid Collage + Editor
+   ========================================================= */
+.fy-flow-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding-left: 3rem;
+  margin-top: 2.5rem;
+}
+
+.fy-flow-spine {
+  position: absolute;
+  left: 19px;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(232, 207, 160, 0.2) 0%,
+    var(--fy-gold-champagne) 15%,
+    var(--fy-pink-blush) 50%,
+    var(--fy-gold-champagne) 85%,
+    rgba(232, 207, 160, 0.2) 100%
+  );
+}
+
+.fy-flow-year-block {
+  position: relative;
+  scroll-margin-top: 4.5rem;
+}
+
+.fy-flow-node {
+  position: absolute;
+  left: -3rem;
+  top: 1.6rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6e142a 0%, #a62442 100%);
+  border: 2px solid var(--fy-gold-champagne);
+  color: var(--fy-cream);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 24px rgba(212, 175, 55, 0.45);
+  z-index: 2;
+}
+
+.fy-detail-panel {
+  border-radius: 26px;
+  background: linear-gradient(145deg, rgba(251, 246, 240, 0.98) 0%, rgba(249, 232, 236, 0.96) 100%);
+  color: #361019;
+  border: 2px solid rgba(212, 175, 55, 0.55);
+  box-shadow: 0 26px 65px rgba(0, 0, 0, 0.62), 0 0 36px rgba(244, 167, 185, 0.14);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.fy-flow-year-block.is-highlighted .fy-detail-panel {
+  box-shadow: 0 28px 75px rgba(0, 0, 0, 0.7), 0 0 44px rgba(212, 175, 55, 0.32);
+}
+
+.fy-detail-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.3rem;
+  border-bottom: 1px solid rgba(127, 29, 54, 0.15);
+  margin-bottom: 1.6rem;
+}
+
+.fy-detail-year-tag {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #8b1e36;
+  background: rgba(139, 30, 54, 0.08);
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 0.45rem;
+}
+
+.fy-detail-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  color: #361019;
+  line-height: 1.2;
+}
+
+.fy-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.fy-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #6e142a 0%, #9b223d 100%);
+  color: var(--fy-cream);
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(110, 20, 42, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fy-btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(110, 20, 42, 0.35);
+}
+
+.fy-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(139, 30, 54, 0.28);
+  color: #6e142a;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+
+.fy-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.98);
+}
+
+/* Polaroid Collage Board (Image 2 Style) */
+.fy-collage-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.fy-collage-title {
+  font-family: var(--font-script);
+  font-size: 1.65rem;
+  color: #7a1c30;
+}
+
+.fy-collage-hint {
+  font-family: var(--font-elegant);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: #7d4a4a;
+}
+
+.fy-memories-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.65rem;
+  padding: 0.35rem 0;
+}
+
+@media (min-width: 769px) {
+  .fy-memories-grid > .fy-memory-polaroid-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    max-width: calc(50% - 0.825rem);
+    width: 100%;
+    justify-self: center;
+  }
+}
+
+.fy-memory-polaroid-card {
+  background: #fffdfb;
+  border-radius: 8px;
+  padding: 12px 12px 18px;
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  box-shadow: 0 14px 32px rgba(54, 16, 25, 0.14);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.fy-memory-polaroid-card:hover {
+  transform: rotate(0deg) translateY(-6px) scale(1.01) !important;
+  border-color: rgba(212, 175, 55, 0.72);
+  box-shadow: 0 22px 48px rgba(54, 16, 25, 0.24), 0 0 26px rgba(212, 175, 55, 0.22);
+}
+
+.fy-photo-frame {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #22060c;
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.fy-photo-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 52%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 244, 224, 0.26) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fy-memory-polaroid-card:hover .fy-photo-frame::after {
+  animation: fyPhotoShimmer 1.1s ease-out;
+}
+
+.fy-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  image-rendering: high-quality;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  will-change: transform;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+}
+
+.fy-photo-img.is-animated-photo {
+  animation: fyKenBurnsPhoto 11.5s ease-in-out infinite alternate;
+}
+
+.fy-photo-img.is-animated-photo.is-alt-motion {
+  animation: fyKenBurnsPhotoAlt 12.5s ease-in-out infinite alternate;
+}
+
+.fy-memory-polaroid-card:hover .fy-photo-img {
+  animation-play-state: paused;
+  transform: scale(1.06);
+  filter: brightness(1.04) contrast(1.03);
+}
+
+.fy-photo-overlay-bar {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 3;
+  padding: 0.65rem 0.75rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(18, 4, 8, 0.84) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.fy-upload-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  min-height: 32px;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(253, 248, 242, 0.94);
+  color: #5e1326;
+  font-size: 0.76rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease;
+}
+
+.fy-upload-chip:hover {
+  transform: scale(1.04);
+}
+
+.fy-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(18, 4, 8, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fdf8f2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+
+.fy-memory-body {
+  padding: 1rem 0.45rem 0.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1;
+}
+
+.fy-date-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.fy-date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #8b1e36;
+  background: #fcebef;
+  padding: 0.24rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(139, 30, 54, 0.16);
+}
+
+.fy-edit-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #7d4a4a;
+  background: transparent;
+  padding: 0.3rem 0.55rem;
+  border-radius: 8px;
+}
+
+.fy-edit-toggle:hover {
+  background: rgba(139, 30, 54, 0.08);
+  color: #5e1326;
+}
+
+.fy-memory-title {
+  font-family: var(--font-script);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #361019;
+  line-height: 1.2;
+}
+
+.fy-memory-desc {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #593039;
+}
+
+.fy-memory-caption {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px dashed rgba(212, 175, 55, 0.45);
+  font-family: var(--font-elegant);
+  font-style: italic;
+  font-size: 1.06rem;
+  color: #8b1e36;
+  line-height: 1.42;
+}
+
+.fy-input,
+.fy-textarea {
+  width: 100%;
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid rgba(139, 30, 54, 0.25);
+  background: #fff;
+  color: #2f0b14;
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.fy-input:focus,
+.fy-textarea:focus {
+  border-color: #9b223d;
+  box-shadow: 0 0 0 3px rgba(155, 34, 61, 0.12);
+}
+
+.fy-textarea {
+  resize: vertical;
+  min-height: 82px;
+  line-height: 1.5;
+}
+
+/* Interactive 4 Things I Love About You Rose Section */
+@keyframes fyStarTwinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.85) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22) rotate(18deg);
+  }
+}
+
+@keyframes fyRoseAura {
+  0%, 100% {
+    box-shadow: 0 0 18px rgba(255, 224, 130, 0.35), 0 0 34px rgba(244, 167, 185, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 230, 150, 0.72), 0 0 54px rgba(244, 167, 185, 0.5);
+  }
+}
+
+@keyframes fyRoseLivingGrow {
+  0%, 100% {
+    transform: translateY(0px) scale(1) rotate(-1.2deg);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.05) rotate(1.4deg);
+  }
+}
+
+@keyframes fyRosePetalSway {
+  0%, 100% {
+    transform: scale(1.02);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes fyStemGrow {
+  0%, 100% {
+    transform: scaleY(0.92);
+  }
+  50% {
+    transform: scaleY(1.08);
+  }
+}
+
+@keyframes fyBloomRingExpand {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.fy-roses-stage {
+  position: relative;
+  border-radius: 28px;
+  padding: 2.3rem 1.8rem;
+  background:
+    radial-gradient(circle at 22% 30%, rgba(255, 215, 130, 0.12) 0%, transparent 48%),
+    radial-gradient(circle at 80% 70%, rgba(244, 167, 185, 0.14) 0%, transparent 50%),
+    linear-gradient(150deg, rgba(66, 13, 28, 0.88) 0%, rgba(24, 5, 11, 0.95) 100%);
+  border: 1.5px solid rgba(232, 207, 160, 0.42);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(212, 175, 55, 0.12);
+  display: grid;
+  grid-template-columns: minmax(300px, 430px) 1fr;
+  gap: 2rem;
+  align-items: center;
+  overflow: hidden;
+}
+
+.fy-rose-garden {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.fy-rose-buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  width: 100%;
+}
+
+.fy-rose-node {
+  position: relative;
+  padding: 0.75rem 0.75rem 0.9rem;
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(255, 244, 247, 0.08) 0%, rgba(45, 9, 20, 0.78) 100%);
+  border: 1px solid rgba(244, 167, 185, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--fy-cream);
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  overflow: visible;
+}
+
+.fy-rose-node.is-bloomed {
+  background: linear-gradient(160deg, rgba(255, 224, 150, 0.16) 0%, rgba(107, 21, 43, 0.82) 100%);
+  border-color: #f7dfa3;
+  box-shadow: 0 0 26px rgba(255, 218, 130, 0.26), 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.fy-rose-node.is-active {
+  border-width: 1.5px;
+  border-color: #ffe8a3;
+  box-shadow: 0 0 34px rgba(255, 224, 130, 0.44), 0 0 18px rgba(244, 167, 185, 0.35);
+}
+
+/* Luxury Ornate Portrait Rose Frame */
+.fy-rose-photo-frame {
+  position: relative;
+  width: 100%;
+  border-radius: 16px;
+  padding: 5px;
+  background: linear-gradient(145deg, #ffeaa7 0%, #e8cfa0 35%, #a66d2e 65%, #f9d5dc 100%);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.fy-rose-photo-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 11px;
+  overflow: hidden;
+  border: 1.5px solid rgba(35, 6, 13, 0.75);
+  background: #1a0409;
+}
+
+.fy-rose-node.is-bloomed .fy-rose-photo-frame {
+  animation: fyRoseAura 2.8s ease-in-out infinite, fyRoseLivingGrow 3.8s ease-in-out infinite;
+}
+
+.fy-rose-stem {
+  width: 3px;
+  height: 12px;
+  margin-top: -2px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #74c67a 0%, #3d7a47 100%);
+  transform-origin: bottom center;
+  animation: fyStemGrow 3.2s ease-in-out infinite;
+}
+
+.fy-rose-bloom-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 20px;
+  border: 2px solid rgba(255, 232, 163, 0.78);
+  pointer-events: none;
+  animation: fyBloomRingExpand 1.4s ease-out forwards;
+}
+
+.fy-rose-photo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  image-rendering: high-quality;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  transition: filter 0.35s ease, transform 0.35s ease;
+}
+
+.fy-rose-node:not(.is-bloomed) .fy-rose-photo-img {
+  filter: brightness(0.84) contrast(1.04) saturate(1.02);
+}
+
+.fy-rose-node.is-bloomed .fy-rose-photo-img {
+  filter: brightness(1.06) contrast(1.08) saturate(1.15);
+}
+
+.fy-rose-node:hover .fy-rose-photo-img {
+  transform: scale(1.03) translateZ(0);
+}
+
+.fy-star-sparkle {
+  position: absolute;
+  color: #fff3b0;
+  text-shadow: 0 0 10px rgba(255, 230, 120, 0.95), 0 0 18px rgba(255, 190, 210, 0.8);
+  pointer-events: none;
+  animation: fyStarTwinkle 2.2s ease-in-out infinite;
+  z-index: 3;
+}
+
+.fy-rose-label {
+  font-family: var(--font-elegant);
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-style: italic;
+  color: #ffeaf0;
+}
+
+.fy-rose-reveal-card {
+  border-radius: 24px;
+  padding: 1.9rem;
+  background: linear-gradient(145deg, rgba(255, 248, 242, 0.12) 0%, rgba(244, 167, 185, 0.08) 100%);
+  border: 1.5px solid rgba(247, 223, 163, 0.42);
+  backdrop-filter: blur(12px);
+  min-height: 270px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.9rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+
+.fy-rose-reveal-header {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.fy-rose-preview-frame {
+  width: 102px;
+  height: 134px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  padding: 4px;
+  background: linear-gradient(145deg, #ffeaa7 0%, #d4af37 55%, #f9d5dc 100%);
+  box-shadow: 0 0 24px rgba(255, 224, 130, 0.45);
+}
+
+.fy-rose-preview-thumb {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  image-rendering: high-quality;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  filter: brightness(1.06) contrast(1.08) saturate(1.15);
+}
+
+/* Four Promises Grid */
+.fy-promises-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.fy-promise-card {
+  position: relative;
+  border-radius: 22px;
+  padding: 1.75rem 1.55rem;
+  background: linear-gradient(155deg, rgba(253, 248, 242, 0.96) 0%, rgba(247, 231, 235, 0.95) 100%);
+  color: #361019;
+  border: 1.5px solid rgba(212, 175, 55, 0.5);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fy-promise-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55), 0 0 28px rgba(212, 175, 55, 0.25);
+}
+
+.fy-promise-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-elegant);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8b1e36;
+}
+
+.fy-promise-title {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: #2f0b14;
+}
+
+.fy-promise-text {
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: #542832;
+}
+
+.fy-promise-sig {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(139, 30, 54, 0.14);
+  font-family: var(--font-script);
+  font-size: 1.32rem;
+  color: #8b1e36;
+}
+
+/* Final Emotional Message */
+.fy-final-card {
+  position: relative;
+  border-radius: 28px;
+  padding: 2.8rem 2rem;
+  text-align: center;
+  background: linear-gradient(155deg, rgba(66, 13, 28, 0.88) 0%, rgba(28, 5, 11, 0.96) 100%);
+  border: 2px solid rgba(232, 207, 160, 0.55);
+  box-shadow: 0 30px 75px rgba(0, 0, 0, 0.7), 0 0 50px rgba(212, 175, 55, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.fy-final-quote {
+  font-family: var(--font-elegant);
+  font-style: italic;
+  font-size: clamp(1.3rem, 3vw, 1.95rem);
+  line-height: 1.6;
+  color: var(--fy-cream);
+  max-width: 760px;
+}
+
+.fy-continue-btn {
+  margin-top: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 48px;
+  padding: 0.95rem 2.2rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d4af37 0%, #e8b948 48%, #a62442 100%);
+  color: #fff;
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 12px 32px rgba(212, 175, 55, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fy-continue-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 16px 40px rgba(212, 175, 55, 0.5);
+}
+
+/* Lightbox Modal */
+.fy-lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(10, 2, 5, 0.88);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.fy-lightbox-card {
+  position: relative;
+  max-width: 780px;
+  width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(155deg, #2e0913 0%, #160409 100%);
+  border: 1.5px solid rgba(232, 207, 160, 0.55);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+}
+
+.fy-lightbox-img {
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  background: #0d0205;
+  display: block;
+  animation: fyLightboxZoomIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fy-polaroid-img,
+  .fy-photo-img.is-animated-photo,
+  .fy-photo-img.is-animated-photo.is-alt-motion,
+  .fy-lightbox-img {
+    animation: none !important;
+  }
+}
+
+.fy-lightbox-meta {
+  padding: 1.25rem 1.5rem 1.5rem;
+  color: var(--fy-cream);
+}
+
+/* =========================================================
+   Responsive Tablet & Mobile Friendly View
+   ========================================================= */
+@media (max-width: 920px) {
+  .fy-years-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fy-roses-stage {
+    grid-template-columns: 1fr;
+    padding: 1.75rem 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .fy-root {
+    padding: 4.5rem 0.75rem 3.5rem;
+  }
+
+  .fy-container {
+    gap: 3.2rem;
+  }
+
+  /* Story Poster Mobile Layout */
+  .fy-story-frame-outer {
+    padding: 8px;
+    border-radius: 20px;
+  }
+
+  .fy-story-poster {
+    padding: 1.9rem 1rem 1.75rem;
+    border-radius: 14px;
+  }
+
+  .fy-story-poster-header {
+    margin-bottom: 1.75rem;
+  }
+
+  .fy-story-spine-line {
+    left: 16px;
+    transform: none;
+  }
+
+  .fy-story-row {
+    grid-template-columns: 32px 1fr;
+    grid-template-areas:
+      'pin photo'
+      'pin text';
+    gap: 0.75rem 0.85rem;
+    align-items: start;
+  }
+
+  .fy-story-center {
+    grid-area: pin;
+    padding-top: 0.25rem;
+  }
+
+  .fy-story-heart-pin {
+    width: 28px;
+    height: 28px;
+  }
+
+  .fy-story-left {
+    grid-area: photo;
+    justify-content: flex-start;
+  }
+
+  .fy-story-right {
+    grid-area: text;
+    padding-right: 0;
+  }
+
+  .fy-polaroid {
+    max-width: 100%;
+    transform: rotate(-1deg) !important;
+  }
+
+  /* Continuous Year Flow Mobile Layout */
+  .fy-flow-timeline {
+    padding-left: 0;
+    gap: 1.75rem;
+  }
+
+  .fy-flow-spine,
+  .fy-flow-node {
+    display: none;
+  }
+
+  .fy-detail-panel {
+    padding: 1.25rem 0.95rem;
+    border-radius: 20px;
+  }
+
+  .fy-detail-actions {
+    width: 100%;
+  }
+
+  .fy-detail-actions .fy-btn-gold,
+  .fy-detail-actions .fy-btn-outline {
+    flex: 1 1 auto;
+  }
+
+  .fy-memories-grid,
+  .fy-promises-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .fy-memory-polaroid-card {
+    transform: none !important;
+  }
+
+  .fy-rose-reveal-card {
+    min-height: auto;
+    padding: 1.35rem;
+  }
+
+  .fy-final-card {
+    padding: 2rem 1.2rem;
+  }
+
+  .fy-continue-btn {
+    width: 100%;
+    font-size: 0.98rem;
+    padding: 0.9rem 1.4rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .fy-years-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fy-chapter-pill {
+    font-size: 0.76rem;
+    letter-spacing: 0.12em;
+    padding: 0.38rem 0.95rem;
+  }
+
+  .fy-rose-preview-frame {
+    width: 76px;
+    height: 100px;
+    border-radius: 12px;
+  }
+}

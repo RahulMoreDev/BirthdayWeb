@@ -1,0 +1,355 @@
+:root {
+  --rose: #c0392b;
+  --rose-light: #e74c3c;
+  --rose-dark: #922b21;
+  --blush: #f9e4e4;
+  --gold: #d4af37;
+  --gold-light: #f0d060;
+  --cream: #fdf6f0;
+  --deep: #1a0a0a;
+  --text: #3d1515;
+  --text-muted: #7d4a4a;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-elegant: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Dancing Script', cursive;
+  --font-body: 'Lato', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+button, input, textarea, select {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+.screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4.5rem 1rem 2rem;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Animated gradient backgrounds */
+.bg-romantic {
+  background: linear-gradient(135deg, #1a0505 0%, #3d0d0d 25%, #2d0a1a 50%, #1a0510 75%, #0d0a1a 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
+}
+
+.bg-soft {
+  background: linear-gradient(135deg, #fff0f0 0%, #fde8e8 50%, #fff5e6 100%);
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating particles */
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+}
+
+/* Shimmer text effect */
+.shimmer {
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Pulse animation */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Fade in up */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+/* Heart beat */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.1); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.05); }
+}
+
+.heartbeat {
+  animation: heartbeat 1.5s ease infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--blush); }
+::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 3px; }
+
+/* Responsive utilities */
+@media (max-width: 640px) {
+  .screen {
+    padding: 4.5rem 0.9rem 2rem;
+  }
+
+  .mobile-screen-pad {
+    min-height: 100dvh !important;
+    padding: 4.5rem 0.9rem 2.25rem !important;
+    overflow-x: hidden !important;
+  }
+
+  .mobile-card-pad {
+    padding: 1.5rem 1.1rem !important;
+    border-radius: 18px !important;
+  }
+
+  .mobile-full-cta {
+    width: 100% !important;
+    max-width: 360px !important;
+    padding: 0.9rem 1.4rem !important;
+    font-size: 0.98rem !important;
+    justify-content: center !important;
+  }
+}
+
+/* Admin Dashboard Responsive Layout */
+.admin-modal-panel {
+  display: flex;
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  max-height: 90vh;
+  max-height: 90dvh;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.5);
+  background: #fff;
+  font-family: 'Lato', sans-serif;
+}
+
+.admin-sidebar {
+  width: 190px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #fdf6f0 0%, #fff5f5 100%);
+  border-right: 1px solid #f0dede;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0;
+  overflow-y: auto;
+}
+
+.admin-tabs-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  position: relative;
+}
+
+@media (max-width: 720px) {
+  .admin-modal-overlay {
+    padding: 0.5rem !important;
+    align-items: center !important;
+  }
+
+  .admin-modal-panel {
+    flex-direction: column;
+    max-height: 92dvh;
+    border-radius: 16px;
+  }
+
+  .admin-sidebar {
+    width: 100%;
+    flex-direction: column;
+    padding: 0;
+    border-right: none;
+    border-bottom: 1px solid #f0dede;
+    overflow: hidden;
+  }
+
+  .admin-sidebar-title {
+    display: block;
+    text-align: left !important;
+    padding: 0.85rem 3.25rem 0.65rem 1rem !important;
+    margin-bottom: 0 !important;
+    font-size: 1rem !important;
+  }
+
+  .admin-tabs-list {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.55rem 0.75rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-tab-btn {
+    width: auto !important;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 0.48rem 0.85rem !important;
+    border-left: none !important;
+    border-radius: 999px;
+    font-size: 0.8rem !important;
+  }
+
+  .admin-content {
+    padding: 1.25rem 1rem 1.5rem;
+  }
+}
+
+/* Unified smooth luxury effect for all Next / Continue CTA buttons */
+@keyframes ctaShimmerSweep {
+  0% { transform: translateX(-145%) skewX(-20deg); }
+  45%, 100% { transform: translateX(250%) skewX(-20deg); }
+}
+
+@keyframes ctaSoftGlow {
+  0%, 100% {
+    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.36), 0 0 0 0 rgba(212, 175, 55, 0.42);
+  }
+  50% {
+    box-shadow: 0 12px 34px rgba(212, 175, 55, 0.58), 0 0 0 9px rgba(212, 175, 55, 0);
+  }
+}
+
+.cta-smooth-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.3s ease,
+              background-position 0.5s ease !important;
+  will-change: transform, box-shadow;
+}
+
+.cta-smooth-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.48) 50%,
+    transparent 100%
+  );
+  transform: translateX(-145%) skewX(-20deg);
+  pointer-events: none;
+  animation: ctaShimmerSweep 3.6s ease-in-out infinite;
+}
+
+.cta-smooth-glow {
+  animation: ctaSoftGlow 2.8s ease-in-out infinite;
+}
+
+.cta-smooth-btn:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.045) !important;
+  box-shadow: 0 16px 38px rgba(212, 175, 55, 0.58), 0 0 24px rgba(244, 167, 185, 0.35) !important;
+  filter: brightness(1.08);
+}
+
+.cta-smooth-btn:active:not(:disabled) {
+  transform: translateY(0px) scale(0.97) !important;
+  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.34) !important;
+}
+
+.cta-nav-smooth {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s ease,
+              background-color 0.25s ease,
+              filter 0.25s ease !important;
+}
+
+.cta-nav-smooth:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.04) !important;
+  box-shadow: 0 8px 22px rgba(212, 175, 55, 0.3) !important;
+  filter: brightness(1.1);
+}
+
+.cta-nav-smooth:active:not(:disabled) {
+  transform: scale(0.96) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-smooth-btn::after,
+  .cta-smooth-glow {
+    animation: none !important;
+  }
+}
