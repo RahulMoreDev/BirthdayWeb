@@ -110,19 +110,10 @@ function StoryRow({ year, memory, index, onJumpToYear, onUpdateMemory }) {
         <p className="fy-story-caption">{memory.caption}</p>
         <button
           type="button"
+          className="fy-story-open-btn"
           onClick={() => onJumpToYear(year.id)}
-          style={{
-            marginTop: '0.6rem',
-            background: 'rgba(122, 28, 48, 0.08)',
-            border: '1px solid rgba(122, 28, 48, 0.22)',
-            color: '#7a1c30',
-            padding: '0.35rem 0.85rem',
-            borderRadius: '999px',
-            fontSize: '0.76rem',
-            fontWeight: 700,
-          }}
         >
-          Open {year.yearLabel} Polaroid Collage ({year.memories.length} photos) ↓
+          Open {year.yearLabel} ({year.memories.length} photos) ↓
         </button>
       </div>
     </motion.div>

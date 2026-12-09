@@ -58,23 +58,19 @@ export default function FourPromisesSection({ recipientName, onContinue }) {
                     : undefined,
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <div className="fy-promise-top-row">
                   <span className="fy-promise-seal">
-                    <Sparkles size={14} color="#b8860b" />
+                    <Sparkles size={13} color="#b8860b" />
                     <span>{promise.roman}</span>
                   </span>
                   <span
+                    className="fy-promise-tap"
                     style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.3rem',
-                      fontSize: '0.75rem',
-                      fontWeight: 700,
                       color: isSealed ? '#8b1e36' : '#9c6874',
                     }}
                   >
                     <Heart
-                      size={14}
+                      size={13}
                       fill={isSealed ? '#8b1e36' : 'none'}
                       color={isSealed ? '#8b1e36' : '#9c6874'}
                     />
